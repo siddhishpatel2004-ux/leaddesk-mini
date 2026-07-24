@@ -1,0 +1,13 @@
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Node (frontend, added in Phase 2)
+node_modules/
+dist/
+.env
+.env.local
