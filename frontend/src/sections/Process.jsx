@@ -34,9 +34,19 @@ export default function Process() {
 
         <Reveal className="mt-16 grid gap-px border border-line bg-line sm:grid-cols-3" y={18}>
           {STEPS.map((step) => (
-            <article key={step.no} className="flex flex-col bg-canvas p-8 sm:p-9">
+            <article
+              key={step.no}
+              data-cursor-hover
+              className="group relative flex flex-col bg-canvas p-8 transition-colors duration-400 hover:bg-gold-wash sm:p-9"
+            >
+              {/* Gold rule that draws across the top edge on hover. */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gold transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+              />
+
               <div className="flex items-baseline justify-between">
-                <span className="tabular font-display text-5xl font-bold text-line-strong">
+                <span className="tabular font-display text-5xl font-bold text-line-strong transition-colors duration-400 group-hover:text-gold/40">
                   {step.no}
                 </span>
                 <span className="eyebrow text-gold">{step.duration}</span>

@@ -81,10 +81,53 @@
   }
 }
 
+@layer base {
+  /* Native cursor is only surrendered once the custom one is actually
+     mounted and running, so touch and reduced-motion users are unaffected. */
+  .has-custom-cursor,
+  .has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
 @layer utilities {
   /* Data columns line up: counts, dates, ids. */
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* Underline that wipes in from the left on hover/focus. Drawn with a
+     background gradient rather than a pseudo-element so it wraps correctly
+     across line breaks. */
+  .link-wipe {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    padding-bottom: 2px;
+  }
+  .link-wipe:hover,
+  .link-wipe:focus-visible {
+    background-size: 100% 1px;
+  }
+
+  /* Persistent gold underline that thickens on hover - for inline body links
+     that need to read as links before you point at them. */
+  .link-solid {
+    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-repeat: no-repeat;
+    background-position: left 100%;
+    background-size: 100% 1px;
+    transition:
+      background-size 0.3s ease,
+      color 0.3s ease;
+    padding-bottom: 2px;
+  }
+  .link-solid:hover,
+  .link-solid:focus-visible {
+    background-size: 100% 2px;
+    color: var(--color-gold);
   }
 
   /* Uppercase micro-label used for section eyebrows and table headers. */

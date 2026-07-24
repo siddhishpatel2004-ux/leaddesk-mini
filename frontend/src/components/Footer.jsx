@@ -33,7 +33,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="#services"
-                    className="inline-block py-2 text-ink-soft transition-colors hover:text-gold"
+                    className="link-wipe inline-block py-2 text-ink-soft transition-colors hover:text-gold"
                   >
                     Services
                   </a>
@@ -41,7 +41,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="#process"
-                    className="inline-block py-2 text-ink-soft transition-colors hover:text-gold"
+                    className="link-wipe inline-block py-2 text-ink-soft transition-colors hover:text-gold"
                   >
                     Process
                   </a>
@@ -49,7 +49,7 @@ export default function Footer() {
                 <li>
                   <a
                     href="#contact"
-                    className="inline-block py-2 text-ink-soft transition-colors hover:text-gold"
+                    className="link-wipe inline-block py-2 text-ink-soft transition-colors hover:text-gold"
                   >
                     Contact
                   </a>
@@ -63,7 +63,7 @@ export default function Footer() {
                 <li>
                   <Link
                     to="/admin"
-                    className="inline-block py-2 text-ink-soft transition-colors hover:text-gold"
+                    className="link-wipe inline-block py-2 text-ink-soft transition-colors hover:text-gold"
                   >
                     Admin
                   </Link>
@@ -84,7 +84,7 @@ export default function Footer() {
               href="https://digitalheroesco.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-2 underline decoration-gold decoration-2 underline-offset-4 transition-colors hover:text-gold"
+              className="link-solid inline-block py-2"
             >
               Built for Digital Heroes Training Task
             </a>

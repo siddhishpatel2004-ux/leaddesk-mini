@@ -47,16 +47,26 @@ export default function Services() {
         <Reveal as="ul" className="mt-16 border-t border-line" y={18}>
           {SERVICES.map((service) => (
             <li key={service.no} className="border-b border-line">
-              <div className="group grid cursor-default gap-3 py-8 transition-colors sm:grid-cols-12 sm:items-baseline sm:gap-8">
-                <span className="tabular font-display text-sm font-medium text-gold sm:col-span-1">
+              <div
+                data-cursor-hover
+                className="group relative grid cursor-default gap-3 py-8 sm:grid-cols-12 sm:items-baseline sm:gap-8"
+              >
+                {/* Gold wash sweeping in from the left on hover. Scaled rather
+                    than sized so it animates on the compositor. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -inset-x-5 origin-left scale-x-0 bg-gold-wash transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
+                />
+
+                <span className="tabular relative font-display text-sm font-medium text-gold sm:col-span-1">
                   {service.no}
                 </span>
 
-                <h3 className="font-display text-2xl font-bold text-ink transition-transform duration-300 group-hover:translate-x-1 sm:col-span-4 sm:text-3xl">
+                <h3 className="relative font-display text-2xl font-bold text-ink transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 sm:col-span-4 sm:text-3xl">
                   {service.title}
                 </h3>
 
-                <p className="max-w-xl text-base leading-relaxed text-ink-soft sm:col-span-6">
+                <p className="relative max-w-xl text-base leading-relaxed text-ink-soft sm:col-span-6">
                   {service.body}
                 </p>
 
@@ -64,7 +74,7 @@ export default function Services() {
                   size={20}
                   weight="bold"
                   aria-hidden="true"
-                  className="hidden text-ink-faint transition-all duration-300 group-hover:translate-x-1 group-hover:text-gold sm:col-span-1 sm:block sm:justify-self-end"
+                  className="relative hidden text-ink-faint transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2 group-hover:text-gold sm:col-span-1 sm:block sm:justify-self-end"
                 />
               </div>
             </li>

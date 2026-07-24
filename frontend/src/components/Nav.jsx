@@ -56,7 +56,7 @@ export default function Nav() {
               <a
                 key={link.href}
                 href={link.href}
-                className="-my-3 py-3 text-sm text-ink-soft transition-colors hover:text-ink"
+                className="link-wipe -my-3 py-3 text-sm text-ink-soft transition-colors hover:text-ink"
               >
                 {link.label}
               </a>
