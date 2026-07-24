@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens - Light Swiss minimal with a warm gold accent.
+   Palette is contrast-checked: gold #A16207 clears 4.5:1 on the #FAF9F7
+   canvas, so it is safe for text and not just decoration.
+--------------------------------------------------------------------------- */
+@theme {
+  /* Surfaces */
+  --color-canvas: #faf9f7;
+  --color-surface: #ffffff;
+  --color-elevated: #f5f4f1;
+
+  /* Ink */
+  --color-ink: #1c1917;
+  --color-ink-soft: #44403c;
+  --color-ink-muted: #78716c;
+  --color-ink-faint: #a8a29e;
+
+  /* Accent */
+  --color-gold: #a16207;
+  --color-gold-deep: #854d0e;
+  --color-gold-wash: #fdf6e8;
+
+  /* Lines */
+  --color-line: #e7e5e4;
+  --color-line-strong: #d6d3d1;
+
+  /* Semantic */
+  --color-danger: #b91c1c;
+  --color-danger-wash: #fef2f2;
+  --color-success: #15803d;
+  --color-success-wash: #f0fdf4;
+
+  /* Type */
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+  /* Editorial display scale - clamped so it breathes on desktop without
+     overflowing a 375px phone. */
+  --text-mega: clamp(2.75rem, 9vw, 7.5rem);
+  --text-display: clamp(2rem, 5.5vw, 4rem);
+  --text-title: clamp(1.625rem, 3.2vw, 2.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  /* Visible, on-brand focus ring everywhere. Never removed. */
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-canvas);
+  }
+}
+
+@layer utilities {
+  /* Data columns line up: counts, dates, ids. */
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Uppercase micro-label used for section eyebrows and table headers. */
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Hides content visually but keeps it for screen readers. */
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion: neutralise transitions/animations for users who ask for it.
+   GSAP timelines additionally check this flag before they are built.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
