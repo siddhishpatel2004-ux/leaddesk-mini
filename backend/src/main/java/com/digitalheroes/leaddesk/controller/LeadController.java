@@ -5,8 +5,12 @@ import com.digitalheroes.leaddesk.dto.LeadResponse;
 import com.digitalheroes.leaddesk.dto.LeadStatsResponse;
 import com.digitalheroes.leaddesk.dto.PagedResponse;
 import com.digitalheroes.leaddesk.dto.StatusUpdateRequest;
+import com.digitalheroes.leaddesk.exception.TooManyRequestsException;
 import com.digitalheroes.leaddesk.model.LeadStatus;
+import com.digitalheroes.leaddesk.security.RateLimiter;
 import com.digitalheroes.leaddesk.service.LeadService;
+import com.digitalheroes.leaddesk.util.ClientIp;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -33,15 +37,30 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/leads")
 public class LeadController {
 
-    private final LeadService leadService;
+    private static final int MAX_SUBMISSIONS = 5;
+    private static final long SUBMISSION_WINDOW_SECONDS = 60;
 
-    public LeadController(LeadService leadService) {
+    private final LeadService leadService;
+    private final RateLimiter rateLimiter;
+
+    public LeadController(LeadService leadService, RateLimiter rateLimiter) {
         this.leadService = leadService;
+        this.rateLimiter = rateLimiter;
     }
 
-    /** Public: capture a new lead from the landing-page form. */
+    /**
+     * Public: capture a new lead from the landing-page form. Rate-limited per
+     * IP since this endpoint has no auth and would otherwise be an open door
+     * for scripted spam or a database-filling DoS.
+     */
     @PostMapping
-    public ResponseEntity<LeadResponse> createLead(@Valid @RequestBody LeadRequest request) {
+    public ResponseEntity<LeadResponse> createLead(
+            @Valid @RequestBody LeadRequest request,
+            HttpServletRequest httpRequest) {
+        String key = "lead-submit:" + ClientIp.resolve(httpRequest);
+        if (!rateLimiter.allow(key, MAX_SUBMISSIONS, SUBMISSION_WINDOW_SECONDS)) {
+            throw new TooManyRequestsException("Too many submissions. Please try again in a minute.");
+        }
         LeadResponse created = leadService.createLead(request);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }

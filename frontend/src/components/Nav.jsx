@@ -72,7 +72,7 @@ export default function Nav() {
             to="/"
             className="-my-2 py-2 font-display text-lg font-bold tracking-tight text-ink sm:text-xl"
           >
-            Northbound
+            LeadDesk Mini
             <span className="text-gold">.</span>
           </Link>
 
@@ -181,7 +181,7 @@ export default function Nav() {
                 Start a project
                 <ArrowUpRight size={16} weight="bold" />
               </a>
-              <p className="mt-5 text-sm text-ink-muted">studio@northbound.example</p>
+              <p className="mt-5 text-sm text-ink-muted">hello@leaddeskmini.example</p>
             </motion.div>
           </motion.div>
         )}

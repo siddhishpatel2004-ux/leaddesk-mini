@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="flex flex-col gap-10 md:flex-row md:items-start md:justify-between">
           <div className="max-w-xs">
             <p className="font-display text-xl font-bold tracking-tight text-ink">
-              Northbound<span className="text-gold">.</span>
+              LeadDesk<span className="text-gold"> Mini.</span>
             </p>
             <p className="mt-3 text-sm leading-relaxed text-ink-muted">
               A digital product studio building websites, apps, and product
@@ -75,7 +75,7 @@ export default function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-line pt-7 text-sm sm:flex-row sm:items-center sm:justify-between">
           <p className="text-ink-muted">
-            &copy; {year} Northbound Studio. All rights reserved.
+            &copy; {year} LeadDesk Mini. All rights reserved.
           </p>
 
           {/* Required credit line for the Digital Heroes training task. */}

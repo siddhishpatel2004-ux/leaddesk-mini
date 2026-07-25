@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ArrowLeft, CircleNotch, Lock, WarningCircle } from '@phosphor-icons/react'
 import { TextField } from '../ui/Field'
-import { encodeCredentials, verifyCredentials } from '../../lib/api'
+import { login, ApiError } from '../../lib/api'
 
 /**
  * Credential gate for the admin area.
  *
- * Credentials are verified against a protected endpoint before being accepted,
- * so a bad password fails here rather than producing a broken dashboard.
+ * Submits to the real login endpoint, which checks the password against a
+ * BCrypt hash in the database and, on success, issues a signed JWT. A wrong
+ * password fails here with the server's message; a rate-limit response (too
+ * many attempts) is shown as-is rather than reworded into "wrong password".
  */
 export default function LoginGate({ onAuthenticated }) {
   const [username, setUsername] = useState('')
@@ -27,18 +29,15 @@ export default function LoginGate({ onAuthenticated }) {
     }
 
     setSubmitting(true)
-    const header = encodeCredentials(username.trim(), password)
-
     try {
-      const ok = await verifyCredentials(header)
-      if (ok) {
-        onAuthenticated(header, username.trim())
-      } else {
-        setError('Those credentials were not accepted. Please try again.')
-      }
+      const result = await login(username.trim(), password)
+      onAuthenticated(result.token, result.username, result.expiresInSeconds)
     } catch (err) {
-      // Distinguishes "server unreachable" from "wrong password".
-      setError(err?.message || 'Could not reach the server. Please try again.')
+      setError(
+        err instanceof ApiError
+          ? err.message
+          : 'Could not reach the server. Please try again.',
+      )
     } finally {
       setSubmitting(false)
     }

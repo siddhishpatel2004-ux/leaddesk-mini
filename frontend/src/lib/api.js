@@ -22,15 +22,10 @@ export class ApiError extends Error {
   }
 }
 
-/** Builds the HTTP Basic header the admin endpoints expect. */
-export function encodeCredentials(username, password) {
-  return `Basic ${btoa(`${username}:${password}`)}`
-}
-
-async function request(path, { method = 'GET', body, authHeader } = {}) {
+async function request(path, { method = 'GET', body, token } = {}) {
   const headers = {}
   if (body !== undefined) headers['Content-Type'] = 'application/json'
-  if (authHeader) headers.Authorization = authHeader
+  if (token) headers.Authorization = `Bearer ${token}`
 
   let response
   try {
@@ -68,45 +63,40 @@ export function submitLead(lead) {
   return request('/api/leads', { method: 'POST', body: lead })
 }
 
+/* -------------------------------- auth ------------------------------------ */
+
+/**
+ * Logs in against the real credential check on the server (BCrypt hash in
+ * the admin_users table) and returns a signed, time-limited JWT. Throws
+ * ApiError(401) on a wrong username/password, ApiError(429) if the caller has
+ * been rate-limited for too many attempts.
+ */
+export function login(username, password) {
+  return request('/api/auth/login', { method: 'POST', body: { username, password } })
+}
+
 /* -------------------------------- admin ---------------------------------- */
 
 /** Paginated lead listing with optional search term and status filter. */
-export function fetchLeads({ q, status, page = 0, size = 50 }, authHeader) {
+export function fetchLeads({ q, status, page = 0, size = 50 }, token) {
   const params = new URLSearchParams()
   if (q) params.set('q', q)
   if (status) params.set('status', status)
   params.set('page', String(page))
   params.set('size', String(size))
-  return request(`/api/leads?${params}`, { authHeader })
+  return request(`/api/leads?${params}`, { token })
 }
 
 /** Aggregate status counts for the dashboard cards. */
-export function fetchStats(authHeader) {
-  return request('/api/leads/stats', { authHeader })
+export function fetchStats(token) {
+  return request('/api/leads/stats', { token })
 }
 
 /** Move a lead to a new pipeline status. */
-export function updateLeadStatus(id, status, authHeader) {
+export function updateLeadStatus(id, status, token) {
   return request(`/api/leads/${id}/status`, {
     method: 'PATCH',
     body: { status },
-    authHeader,
+    token,
   })
-}
-
-/**
- * Validates credentials by hitting a protected endpoint.
- * Resolves true on success, false on 401/403, and rethrows anything else so
- * genuine outages are not reported to the user as "wrong password".
- */
-export async function verifyCredentials(authHeader) {
-  try {
-    await fetchStats(authHeader)
-    return true
-  } catch (error) {
-    if (error instanceof ApiError && (error.status === 401 || error.status === 403)) {
-      return false
-    }
-    throw error
-  }
 }

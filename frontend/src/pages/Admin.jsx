@@ -14,17 +14,46 @@ import LeadsTable from '../components/admin/LeadsTable'
 import { LEAD_STATUSES } from '../lib/constants'
 import { fetchLeads, fetchStats, updateLeadStatus, ApiError } from '../lib/api'
 
-const AUTH_KEY = 'leaddesk.auth'
+const TOKEN_KEY = 'leaddesk.token'
 const USER_KEY = 'leaddesk.user'
+const EXPIRES_KEY = 'leaddesk.expiresAt'
 
-/** Reads any credentials kept for this tab so a refresh doesn't sign you out. */
+/**
+ * Reads any session kept for this tab so a refresh doesn't sign you out -
+ * but only if the JWT's own expiry (checked client-side purely for UX) hasn't
+ * already passed. The server independently re-validates the token's
+ * signature and expiry on every request regardless of what this check does.
+ */
 function loadStoredAuth() {
   try {
-    const header = sessionStorage.getItem(AUTH_KEY)
+    const token = sessionStorage.getItem(TOKEN_KEY)
     const user = sessionStorage.getItem(USER_KEY)
-    return header ? { header, user: user || 'admin' } : null
+    const expiresAt = Number(sessionStorage.getItem(EXPIRES_KEY))
+
+    if (!token || !expiresAt || Date.now() >= expiresAt) return null
+    return { token, user: user || 'admin', expiresAt }
   } catch {
     return null
+  }
+}
+
+function persistAuth(token, user, expiresAt) {
+  try {
+    sessionStorage.setItem(TOKEN_KEY, token)
+    sessionStorage.setItem(USER_KEY, user)
+    sessionStorage.setItem(EXPIRES_KEY, String(expiresAt))
+  } catch {
+    // Private-mode storage failure is non-fatal; auth just won't survive a reload.
+  }
+}
+
+function clearStoredAuth() {
+  try {
+    sessionStorage.removeItem(TOKEN_KEY)
+    sessionStorage.removeItem(USER_KEY)
+    sessionStorage.removeItem(EXPIRES_KEY)
+  } catch {
+    /* nothing recoverable to do */
   }
 }
 
@@ -59,8 +88,8 @@ export default function Admin() {
 
     try {
       const [leadsPage, statsPayload] = await Promise.all([
-        fetchLeads({ q: query, status: statusFilter, page: 0, size: 100 }, auth.header),
-        fetchStats(auth.header),
+        fetchLeads({ q: query, status: statusFilter, page: 0, size: 100 }, auth.token),
+        fetchStats(auth.token),
       ])
 
       if (requestId !== requestIdRef.current) return // superseded
@@ -85,27 +114,31 @@ export default function Admin() {
     load()
   }, [load])
 
-  const handleAuthenticated = (header, user) => {
-    try {
-      sessionStorage.setItem(AUTH_KEY, header)
-      sessionStorage.setItem(USER_KEY, user)
-    } catch {
-      // Private-mode storage failure is non-fatal; auth just won't survive a reload.
-    }
-    setAuth({ header, user })
+  const handleAuthenticated = (token, user, expiresInSeconds) => {
+    const expiresAt = Date.now() + expiresInSeconds * 1000
+    persistAuth(token, user, expiresAt)
+    setAuth({ token, user, expiresAt })
   }
 
   function handleSignOut() {
-    try {
-      sessionStorage.removeItem(AUTH_KEY)
-      sessionStorage.removeItem(USER_KEY)
-    } catch {
-      /* nothing recoverable to do */
-    }
+    clearStoredAuth()
     setAuth(null)
     setLeads([])
     setStats(null)
   }
+
+  // Proactively sign out once the token's own expiry passes, rather than
+  // waiting for the next API call to fail with a 401 and surface an error.
+  useEffect(() => {
+    if (!auth) return
+    const msRemaining = auth.expiresAt - Date.now()
+    if (msRemaining <= 0) {
+      handleSignOut()
+      return
+    }
+    const timer = setTimeout(handleSignOut, msRemaining)
+    return () => clearTimeout(timer)
+  }, [auth])
 
   /** Optimistic status change, rolled back if the server rejects it. */
   const handleStatusChange = async (id, nextStatus) => {
@@ -116,8 +149,8 @@ export default function Admin() {
     )
 
     try {
-      await updateLeadStatus(id, nextStatus, auth.header)
-      const refreshed = await fetchStats(auth.header)
+      await updateLeadStatus(id, nextStatus, auth.token)
+      const refreshed = await fetchStats(auth.token)
       setStats(refreshed)
       // Drop the row if it no longer matches the active status filter.
       if (statusFilter && statusFilter !== nextStatus) {
@@ -155,7 +188,7 @@ export default function Admin() {
               className="inline-flex items-center gap-1.5 text-xs text-ink-muted transition-colors hover:text-ink"
             >
               <ArrowLeft size={13} weight="bold" />
-              Northbound
+              LeadDesk Mini
             </Link>
             <h1 className="mt-1 font-display text-xl font-bold text-ink">LeadDesk</h1>
           </div>
