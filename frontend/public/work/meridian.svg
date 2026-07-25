@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+<defs>
+<filter id="grain-meridian" x="0" y="0" width="100%" height="100%">
+<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" seed="56" />
+<feColorMatrix type="saturate" values="0" />
+<feComponentTransfer><feFuncA type="linear" slope="0.5" /></feComponentTransfer>
+</filter>
+<filter id="soft-meridian" x="-30%" y="-30%" width="160%" height="160%">
+<feGaussianBlur stdDeviation="60" />
+</filter>
+</defs>
+<rect width="1200" height="750" fill="#0b0a09" />
+<rect width="1200" height="750" fill="url(#bg-meridian)" />
+<linearGradient id="bg-meridian" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#2a1c0b" />
+<stop offset="100%" stop-color="#120d08" />
+</linearGradient>
+<ellipse cx="744" cy="390" rx="300" ry="300" fill="#ea580c" opacity="0.55" filter="url(#soft-meridian)" />
+<g><circle cx="744" cy="390" r="90" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.500"  /><circle cx="744" cy="390" r="124" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.484" stroke-dasharray="15.613241981714964 34.57849952112883" /><circle cx="744" cy="390" r="158" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.468" stroke-dasharray="20.0529902279377 22.502815366722643" /><circle cx="744" cy="390" r="192" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.452" stroke-dasharray="34.60824825242162 68.79762150999159" /><circle cx="744" cy="390" r="226" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.436"  /><circle cx="744" cy="390" r="260" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.420" stroke-dasharray="9.405331410467625 61.06309130508453" /><circle cx="744" cy="390" r="294" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.404" stroke-dasharray="10.145782794803381 30.823858517222106" /><circle cx="744" cy="390" r="328" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.388" stroke-dasharray="37.50830499827862 34.22996794525534" /><circle cx="744" cy="390" r="362" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.372"  /><circle cx="744" cy="390" r="396" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.356" stroke-dasharray="20.37210300937295 39.30659313406795" /><circle cx="744" cy="390" r="430" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.340" stroke-dasharray="26.733708553016186 56.50789227057248" /><circle cx="744" cy="390" r="464" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.324" stroke-dasharray="21.697168689221144 46.73271710705012" /><circle cx="744" cy="390" r="498" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.308"  /><circle cx="744" cy="390" r="532" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.292" stroke-dasharray="32.73779398202896 41.9559835055843" /><circle cx="744" cy="390" r="566" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.276" stroke-dasharray="11.072474051266909 61.969355947338045" /><circle cx="744" cy="390" r="600" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.260" stroke-dasharray="36.9148808196187 20.158492100425065" /><circle cx="744" cy="390" r="634" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.244"  /><circle cx="744" cy="390" r="668" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.228" stroke-dasharray="18.151692267507315 25.521437290124595" /><circle cx="744" cy="390" r="702" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.212" stroke-dasharray="29.04628200829029 21.003852465189993" /><circle cx="744" cy="390" r="736" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.196" stroke-dasharray="20.459132496267557 73.44160300400108" /><circle cx="744" cy="390" r="770" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.180"  /><circle cx="744" cy="390" r="804" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.164" stroke-dasharray="38.269542180001736 61.70982945431024" /><circle cx="744" cy="390" r="838" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.148" stroke-dasharray="44.691009413450956 20.829965050332248" /><circle cx="744" cy="390" r="872" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.132" stroke-dasharray="20.49298843741417 64.53225860092789" /><circle cx="744" cy="390" r="906" fill="none"
+stroke="#f59e0b" stroke-width="1"
+opacity="0.116"  /><circle cx="744" cy="390" r="940" fill="none"
+stroke="#fbbf24" stroke-width="1.6"
+opacity="0.100" stroke-dasharray="7.274525243788958 30.86120509263128" /></g>
+<circle cx="744" cy="390" r="46" fill="#fbbf24" opacity="0.92" />
+<rect width="1200" height="750" filter="url(#grain-meridian)" opacity="0.06" />
+<rect width="1200" height="750" fill="url(#vig-meridian)" />
+<radialGradient id="vig-meridian" cx="50%" cy="45%" r="78%">
+<stop offset="60%" stop-color="#000" stop-opacity="0" />
+<stop offset="100%" stop-color="#000" stop-opacity="0.35" />
+</radialGradient>
+</svg>

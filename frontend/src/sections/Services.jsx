@@ -1,104 +1,160 @@
-import { ArrowUpRight, Compass, PenNib, Code, ChartLineUp } from '@phosphor-icons/react'
-import Reveal from '../components/Reveal'
+import { useState } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { ArrowUpRight } from '@phosphor-icons/react'
+import { MaskWords, RuleLabel, SoftIn, EASE } from '../components/motion/Text'
 
 const SERVICES = [
   {
     no: '01',
-    icon: Compass,
     title: 'Product strategy',
     body: 'Positioning, scope, and a roadmap you can ship against — before a pixel gets drawn.',
-    span: 'lg:col-span-3',
+    tags: ['Discovery', 'Roadmapping', 'Scoping'],
   },
   {
     no: '02',
-    icon: PenNib,
     title: 'Brand & design systems',
     body: 'Identities and interface libraries that stay coherent as the team and product grow.',
-    span: 'lg:col-span-3',
+    tags: ['Identity', 'Component libraries', 'Guidelines'],
   },
   {
     no: '03',
-    icon: Code,
     title: 'Web & app engineering',
     body: 'Production front-ends and APIs built to be maintained, not just demoed. Typed, tested, documented.',
-    span: 'lg:col-span-4',
+    tags: ['React', 'APIs', 'Infrastructure'],
   },
   {
     no: '04',
-    icon: ChartLineUp,
     title: 'Growth engineering',
     body: 'Instrumentation, experiments, and performance work that move the numbers that pay the bills.',
-    span: 'lg:col-span-2',
+    tags: ['Analytics', 'Experiments', 'Performance'],
   },
 ]
 
+/**
+ * Services as an asymmetric split: the heading sticks on the left while an
+ * expanding list scrolls past on the right.
+ *
+ * Deliberately not another card grid - the page already has bento sections,
+ * and repeating the same skeleton is what makes a site feel templated. Rows
+ * open on hover (pointer) and stay keyboard-operable via focus.
+ */
 export default function Services() {
+  const [active, setActive] = useState(0)
+  const reduce = useReducedMotion()
+
   return (
-    <section id="services" className="relative scroll-mt-24 py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-gold">Services / 02</p>
-            <h2 className="mt-5 text-[length:var(--text-display)] font-extrabold">
-              Whatever you&rsquo;re building,{' '}
+    <section id="services" className="scroll-mt-24 py-28 sm:py-36">
+      <div className="mx-auto grid max-w-6xl gap-14 px-6 lg:grid-cols-12 lg:gap-16">
+        {/* Left rail: sticks while the list scrolls. */}
+        <div className="lg:col-span-5">
+          <div className="lg:sticky lg:top-32">
+            <RuleLabel className="text-gold">What we do</RuleLabel>
+
+            <MaskWords
+              as="h2"
+              text="Whatever you're building,"
+              className="mt-6 block text-[length:var(--text-display)] font-extrabold"
+            />
+            <h2 className="text-[length:var(--text-display)] font-extrabold">
               <span className="serif-accent text-gradient">we can build it</span>.
             </h2>
+
+            <SoftIn delay={0.2}>
+              <p className="mt-6 max-w-sm text-base leading-relaxed text-ink-soft">
+                Four disciplines, one accountable team. The people who plan it are
+                the people who build it — no handoffs, no diffusion of
+                responsibility.
+              </p>
+            </SoftIn>
           </div>
-          <p className="max-w-md text-base leading-relaxed text-ink-soft lg:col-span-5 lg:justify-self-end">
-            Four disciplines, one accountable team. The people who plan it are the
-            people who build it — no handoffs, no diffusion of responsibility.
-          </p>
-        </Reveal>
+        </div>
 
-        {/* Bento: mixed-width cards on a 6-col grid at large sizes. */}
-        <Reveal
-          className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6"
-          y={20}
-        >
-          {SERVICES.map((service) => {
-            const Icon = service.icon
+        {/* Right: the expanding list. */}
+        <ul className="lg:col-span-7">
+          {SERVICES.map((service, i) => {
+            const isOpen = active === i
             return (
-              <article
+              <motion.li
                 key={service.no}
-                data-cursor-hover
-                className={`group relative overflow-hidden border border-line bg-surface p-7 transition-colors duration-500 hover:border-gold/40 sm:p-8 ${service.span}`}
+                className="border-t border-line last:border-b"
+                initial={reduce ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-6% 0px' }}
+                transition={{ duration: 0.65, ease: EASE, delay: i * 0.06 }}
               >
-                {/* Gradient glow that fades in from the corner on hover. */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100"
-                  style={{
-                    background:
-                      'radial-gradient(circle, rgba(245,158,11,0.35) 0%, transparent 70%)',
-                  }}
-                />
+                <button
+                  type="button"
+                  data-cursor-hover
+                  aria-expanded={isOpen}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                  onClick={() => setActive(isOpen ? -1 : i)}
+                  className="group w-full py-7 text-left"
+                >
+                  <div className="flex items-baseline gap-5">
+                    <span
+                      className={`tabular font-display text-sm font-medium transition-colors duration-400 ${
+                        isOpen ? 'text-gold' : 'text-ink-faint'
+                      }`}
+                    >
+                      {service.no}
+                    </span>
 
-                <div className="relative flex items-center justify-between">
-                  <span className="flex h-11 w-11 items-center justify-center border border-line-strong text-gold transition-colors duration-500 group-hover:border-gold/50">
-                    <Icon size={20} weight="regular" />
-                  </span>
-                  <span className="tabular font-display text-sm font-medium text-ink-faint">
-                    {service.no}
-                  </span>
-                </div>
+                    <h3
+                      className={`flex-1 font-display text-2xl font-bold transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:text-[1.75rem] ${
+                        isOpen ? 'translate-x-1 text-ink' : 'text-ink-soft'
+                      }`}
+                    >
+                      {service.title}
+                    </h3>
 
-                <h3 className="relative mt-7 font-display text-xl font-bold text-ink sm:text-2xl">
-                  {service.title}
-                </h3>
-                <p className="relative mt-3 text-base leading-relaxed text-ink-soft">
-                  {service.body}
-                </p>
+                    <ArrowUpRight
+                      size={20}
+                      weight="bold"
+                      aria-hidden="true"
+                      className={`shrink-0 transition-all duration-500 ${
+                        isOpen
+                          ? 'translate-x-0 -translate-y-0.5 text-gold opacity-100'
+                          : 'text-ink-faint opacity-50'
+                      }`}
+                    />
+                  </div>
 
-                <ArrowUpRight
-                  size={18}
-                  weight="bold"
-                  aria-hidden="true"
-                  className="relative mt-6 text-ink-faint transition-all duration-500 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-gold"
-                />
-              </article>
+                  {/* Detail panel: height animates so rows feel like they open,
+                      not like content popping in. */}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        key="detail"
+                        initial={reduce ? false : { height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={reduce ? undefined : { height: 0, opacity: 0 }}
+                        transition={{ duration: 0.5, ease: EASE }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pl-10 pt-4">
+                          <p className="max-w-md text-base leading-relaxed text-ink-soft">
+                            {service.body}
+                          </p>
+                          <div className="mt-4 flex flex-wrap gap-2">
+                            {service.tags.map((tag) => (
+                              <span
+                                key={tag}
+                                className="border border-line-strong px-2.5 py-1 text-xs text-ink-muted"
+                              >
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </button>
+              </motion.li>
             )
           })}
-        </Reveal>
+        </ul>
       </div>
     </section>
   )

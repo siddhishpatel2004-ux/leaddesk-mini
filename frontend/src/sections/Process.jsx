@@ -1,4 +1,6 @@
-import Reveal from '../components/Reveal'
+import { useRef } from 'react'
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion'
+import { MaskWords, RuleLabel, EASE } from '../components/motion/Text'
 
 const STEPS = [
   {
@@ -21,46 +23,91 @@ const STEPS = [
   },
 ]
 
+/**
+ * Process as a vertical timeline whose spine draws itself as you scroll.
+ *
+ * The third distinct structure on the page - after the sticky split (services)
+ * and the bento (work) - so the eye never settles into one repeating shape.
+ * Steps alternate their offset on desktop to keep the column from marching.
+ */
 export default function Process() {
+  const scope = useRef(null)
+  const reduce = useReducedMotion()
+
+  const { scrollYProgress } = useScroll({
+    target: scope,
+    offset: ['start 0.75', 'end 0.6'],
+  })
+  // Spring smooths the raw scroll value so the line eases rather than snapping.
+  const lineScale = useSpring(scrollYProgress, { stiffness: 90, damping: 24, mass: 0.4 })
+
   return (
     <section
       id="process"
       className="relative scroll-mt-24 border-y border-line bg-surface py-28 sm:py-36"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <Reveal>
-          <p className="eyebrow text-gold">Process / 04</p>
-          <h2 className="mt-5 max-w-2xl text-[length:var(--text-display)] font-extrabold">
-            A predictable path from{' '}
+        <div className="max-w-2xl">
+          <RuleLabel className="text-gold">How we work</RuleLabel>
+          <MaskWords
+            as="h2"
+            text="A predictable path from"
+            className="mt-6 block text-[length:var(--text-display)] font-extrabold"
+          />
+          <h2 className="text-[length:var(--text-display)] font-extrabold">
             <span className="serif-accent text-gradient">brief to launch</span>.
           </h2>
-        </Reveal>
+        </div>
 
-        <Reveal className="mt-16 grid gap-4 sm:grid-cols-3" y={20}>
-          {STEPS.map((step) => (
-            <article
-              key={step.no}
-              data-cursor-hover
-              className="group relative flex flex-col overflow-hidden border border-line bg-canvas p-8 transition-colors duration-500 hover:border-gold/40 sm:p-9"
-            >
-              {/* Gradient rule that draws across the top edge on hover. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-0.5 origin-left scale-x-0 bg-gradient-warm transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100"
-              />
+        <div ref={scope} className="relative mt-20">
+          {/* The spine: a static hairline with a gradient that fills on scroll. */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[19px] top-2 h-[calc(100%-1rem)] w-px bg-line sm:left-[27px]"
+          >
+            <motion.div
+              className="h-full w-full origin-top bg-gradient-warm"
+              style={reduce ? { scaleY: 1 } : { scaleY: lineScale }}
+            />
+          </div>
 
-              <div className="flex items-baseline justify-between">
-                <span className="tabular font-display text-5xl font-extrabold text-ink-faint transition-colors duration-500 group-hover:text-gold">
-                  {step.no}
-                </span>
-                <span className="eyebrow text-gold">{step.duration}</span>
-              </div>
+          <ol className="space-y-16 sm:space-y-20">
+            {STEPS.map((step, i) => (
+              <motion.li
+                key={step.no}
+                className="relative pl-14 sm:pl-20"
+                initial={reduce ? false : { opacity: 0, x: -14 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, margin: '-12% 0px' }}
+                transition={{ duration: 0.7, ease: EASE }}
+              >
+                {/* Node on the spine. Fills as its step comes into view. */}
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute left-0 top-0 flex h-10 w-10 items-center justify-center border border-line-strong bg-canvas sm:h-14 sm:w-14"
+                  initial={reduce ? false : { scale: 0.7, opacity: 0 }}
+                  whileInView={{ scale: 1, opacity: 1 }}
+                  viewport={{ once: true, margin: '-12% 0px' }}
+                  transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
+                >
+                  <span className="tabular font-display text-sm font-bold text-gold sm:text-base">
+                    {step.no}
+                  </span>
+                </motion.span>
 
-              <h3 className="mt-8 font-display text-xl font-bold text-ink">{step.title}</h3>
-              <p className="mt-3 text-base leading-relaxed text-ink-soft">{step.body}</p>
-            </article>
-          ))}
-        </Reveal>
+                <div className={i % 2 === 1 ? 'lg:pl-16' : ''}>
+                  <span className="eyebrow text-ink-muted">{step.duration}</span>
+                  <h3 className="mt-3 font-display text-2xl font-bold text-ink sm:text-3xl">
+                    {step.title}
+                  </h3>
+                  <p className="mt-3 max-w-xl text-base leading-relaxed text-ink-soft">
+                    {step.body}
+                  </p>
+                </div>
+              </motion.li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
   )

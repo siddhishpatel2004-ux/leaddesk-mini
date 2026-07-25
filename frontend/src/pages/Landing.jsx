@@ -6,6 +6,7 @@ import ScrollProgress from '../components/ScrollProgress'
 import Hero from '../sections/Hero'
 import Services from '../sections/Services'
 import SelectedWork from '../sections/SelectedWork'
+import Manifesto from '../sections/Manifesto'
 import Process from '../sections/Process'
 import LeadForm from '../sections/LeadForm'
 
@@ -23,6 +24,7 @@ export default function Landing() {
           <Hero />
           <Services />
           <SelectedWork />
+          <Manifesto />
           <Process />
           <LeadForm />
         </main>

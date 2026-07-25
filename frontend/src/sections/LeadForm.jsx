@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { ArrowUpRight, CheckCircle, CircleNotch, WarningCircle } from '@phosphor-icons/react'
 import { TextField, TextAreaField, SelectField } from '../components/ui/Field'
-import Reveal from '../components/Reveal'
+import { MaskWords, RuleLabel, SoftIn } from '../components/motion/Text'
 import { BUDGET_RANGES, FIELD_LIMITS } from '../lib/constants'
 import { validateField, validateForm } from '../lib/validation'
 import { submitLead, ApiError } from '../lib/api'
@@ -96,33 +96,40 @@ export default function LeadForm() {
       <div className="mx-auto max-w-6xl px-6">
         <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
           {/* Pitch column */}
-          <Reveal className="lg:col-span-5">
-            <p className="eyebrow text-ink-muted">Contact / 04</p>
-            <h2 className="mt-5 text-[length:var(--text-display)] font-bold">
-              Tell us about
-              <br />
-              your project.
-            </h2>
-            <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-              Share a little about what you are building and the budget you have
-              in mind. We reply to every enquiry within two business days.
-            </p>
+          <div className="lg:col-span-5">
+            <RuleLabel className="text-gold">Get in touch</RuleLabel>
 
-            <dl className="mt-10 space-y-5 border-t border-line pt-8">
-              <div className="flex gap-4">
-                <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Email</dt>
-                <dd className="text-ink-soft">studio@northbound.example</dd>
-              </div>
-              <div className="flex gap-4">
-                <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Response</dt>
-                <dd className="text-ink-soft">Within 2 business days</dd>
-              </div>
-              <div className="flex gap-4">
-                <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Engagements</dt>
-                <dd className="text-ink-soft">Project or retainer</dd>
-              </div>
-            </dl>
-          </Reveal>
+            <MaskWords
+              as="h2"
+              text="Tell us about"
+              className="mt-6 block text-[length:var(--text-display)] font-extrabold"
+            />
+            <h2 className="text-[length:var(--text-display)] font-extrabold">
+              your <span className="serif-accent text-gradient">project</span>.
+            </h2>
+
+            <SoftIn delay={0.15}>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+                Share a little about what you are building and the budget you have
+                in mind. We reply to every enquiry within two business days.
+              </p>
+
+              <dl className="mt-10 space-y-5 border-t border-line pt-8">
+                <div className="flex gap-4">
+                  <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Email</dt>
+                  <dd className="text-ink-soft">studio@northbound.example</dd>
+                </div>
+                <div className="flex gap-4">
+                  <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Response</dt>
+                  <dd className="text-ink-soft">Within 2 business days</dd>
+                </div>
+                <div className="flex gap-4">
+                  <dt className="eyebrow w-28 shrink-0 pt-1 text-ink-faint">Engagements</dt>
+                  <dd className="text-ink-soft">Project or retainer</dd>
+                </div>
+              </dl>
+            </SoftIn>
+          </div>
 
           {/* Form column */}
           <div className="lg:col-span-7">
