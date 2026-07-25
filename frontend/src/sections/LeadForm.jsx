@@ -93,10 +93,10 @@ export default function LeadForm() {
 
   return (
     <section id="contact" className="scroll-mt-24 border-t border-line py-28 sm:py-36">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="grid gap-14 lg:grid-cols-12 lg:gap-20">
+      <div className="mx-auto max-w-6xl px-6 overflow-hidden">
+        <div className="grid min-w-0 gap-14 lg:grid-cols-12 lg:gap-20">
           {/* Pitch column */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 min-w-0">
             <RuleLabel className="text-gold">Get in touch</RuleLabel>
 
             <MaskWords
@@ -132,8 +132,8 @@ export default function LeadForm() {
           </div>
 
           {/* Form column */}
-          <div className="lg:col-span-7">
-            <div className="border border-line bg-surface p-7 sm:p-10">
+          <div className="lg:col-span-7 min-w-0">
+            <div className="mx-auto w-full max-w-2xl border border-line bg-surface p-7 sm:p-10">
               <AnimatePresence mode="wait" initial={false}>
                 {status === 'success' ? (
                   <motion.div
