@@ -53,8 +53,8 @@ export default function LoginGate({ onAuthenticated }) {
         className="w-full max-w-sm"
       >
         <div className="border border-line bg-surface p-8 sm:p-10">
-          <span className="flex h-11 w-11 items-center justify-center bg-ink">
-            <Lock size={20} weight="bold" className="text-canvas" />
+          <span className="flex h-11 w-11 items-center justify-center bg-gradient-warm">
+            <Lock size={20} weight="bold" className="text-[#1a1206]" />
           </span>
 
           <h1 className="mt-6 font-display text-2xl font-bold text-ink">LeadDesk admin</h1>
@@ -96,7 +96,7 @@ export default function LoginGate({ onAuthenticated }) {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 border border-ink bg-ink px-6 py-3.5 text-sm font-medium text-canvas transition-colors hover:border-gold hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 bg-gradient-warm px-6 py-3.5 text-sm font-semibold text-[#1a1206] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>

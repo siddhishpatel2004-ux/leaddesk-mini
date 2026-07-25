@@ -4,6 +4,7 @@ import { ArrowUpRight } from '@phosphor-icons/react'
 
 const LINKS = [
   { href: '#services', label: 'Services' },
+  { href: '#work', label: 'Work' },
   { href: '#process', label: 'Process' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -65,7 +66,7 @@ export default function Nav() {
 
           <a
             href="#contact"
-            className="group inline-flex items-center gap-1.5 border border-ink bg-ink px-4 py-3 text-sm font-medium text-canvas transition-colors hover:bg-transparent hover:text-ink sm:px-5"
+            className="group inline-flex items-center gap-1.5 bg-gradient-warm px-4 py-3 text-sm font-semibold text-[#1a1206] transition-opacity hover:opacity-90 sm:px-5"
           >
             Start a project
             <ArrowUpRight

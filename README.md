@@ -9,6 +9,13 @@ on both the client and the server, then persisted to MySQL. Staff sign in at
 `/admin` to search, filter, and move leads through a New → Contacted → Closed
 pipeline.
 
+The interface is a warm, dark, editorial design — near-black canvas, an
+amber→orange signature gradient, oversized Bricolage Grotesque display type with
+Fraunces italic accents, bento-grid sections, and a curated photography
+showcase. It is heavily but responsibly animated: GSAP scroll reveals, an
+ambient cursor-following glow, a custom cursor, a scroll-progress bar, and a
+capability marquee — all gated behind `prefers-reduced-motion`.
+
 ---
 
 ## Stack
@@ -37,9 +44,10 @@ leaddesk-mini/
 └── frontend/                    React SPA
     └── src/
         ├── pages/               Landing, Admin (code-split)
-        ├── sections/            Hero, Services, Process, LeadForm
-        ├── components/          Reveal, MagneticButton, Counter, form fields
-        └── lib/                 API client, validation, design tokens
+        ├── sections/            Hero, Services, SelectedWork, Process, LeadForm
+        ├── components/          Reveal, MagneticButton, Counter, Aurora,
+        │                        Marquee, CursorGlow, CustomCursor, form fields
+        └── lib/                 API client, validation, design tokens, gsap setup
 ```
 
 ### Data model

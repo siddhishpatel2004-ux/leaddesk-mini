@@ -5,6 +5,7 @@ import CustomCursor from '../components/CustomCursor'
 import ScrollProgress from '../components/ScrollProgress'
 import Hero from '../sections/Hero'
 import Services from '../sections/Services'
+import SelectedWork from '../sections/SelectedWork'
 import Process from '../sections/Process'
 import LeadForm from '../sections/LeadForm'
 
@@ -16,11 +17,12 @@ export default function Landing() {
       <CustomCursor />
       <ScrollProgress />
 
-      <div className="relative z-10">
+      <div className="grain relative z-10">
         <Nav />
         <main id="main">
           <Hero />
           <Services />
+          <SelectedWork />
           <Process />
           <LeadForm />
         </main>

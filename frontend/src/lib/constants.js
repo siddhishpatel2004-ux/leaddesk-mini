@@ -23,7 +23,7 @@ export const STATUS_STYLES = {
   NEW: {
     label: 'New',
     dot: 'bg-gold',
-    chip: 'bg-gold-wash text-gold-deep border-gold/30',
+    chip: 'bg-gold-wash text-amber border-gold/30',
   },
   CONTACTED: {
     label: 'Contacted',

@@ -67,8 +67,8 @@ export default function CustomCursor() {
       if (target.closest(INTERACTIVE)) {
         gsap.to(ring, {
           scale: 1.75,
-          borderColor: 'rgba(161,98,7,0.85)',
-          backgroundColor: 'rgba(161,98,7,0.08)',
+          borderColor: 'rgba(245,158,11,0.9)',
+          backgroundColor: 'rgba(245,158,11,0.1)',
           duration: 0.3,
           ease: 'power2.out',
         })
@@ -86,7 +86,7 @@ export default function CustomCursor() {
         width: 32,
         height: 32,
         borderRadius: 999,
-        borderColor: 'rgba(28,25,23,0.28)',
+        borderColor: 'rgba(250,246,239,0.35)',
         backgroundColor: 'rgba(0,0,0,0)',
         duration: 0.3,
         ease: 'power2.out',

@@ -1,46 +1,61 @@
 @import 'tailwindcss';
 
 /* ---------------------------------------------------------------------------
-   Design tokens - Light Swiss minimal with a warm gold accent.
-   Palette is contrast-checked: gold #A16207 clears 4.5:1 on the #FAF9F7
-   canvas, so it is safe for text and not just decoration.
+   Design tokens - warm dark editorial with an energetic amber -> orange accent.
+   Contrast is checked against the near-black canvas: primary ink ~18:1,
+   amber accent ~8.9:1, orange ~7:1 - all well past WCAG AA for text.
 --------------------------------------------------------------------------- */
 @theme {
-  /* Surfaces */
-  --color-canvas: #faf9f7;
-  --color-surface: #ffffff;
-  --color-elevated: #f5f4f1;
+  /* Surfaces - warm near-black */
+  --color-canvas: #0b0a09;
+  --color-surface: #16130f;
+  --color-elevated: #1f1a15;
+  --color-raised: #272019;
 
-  /* Ink */
-  --color-ink: #1c1917;
-  --color-ink-soft: #44403c;
-  --color-ink-muted: #78716c;
-  --color-ink-faint: #a8a29e;
+  /* Ink - warm off-whites */
+  --color-ink: #faf6ef;
+  --color-ink-soft: #cfc7ba;
+  --color-ink-muted: #9a9184;
+  /* Faintest text tier - kept just past 4.5:1 on the canvas so even small
+     labels and counters stay AA-legible. */
+  --color-ink-faint: #8a8173;
 
-  /* Accent */
-  --color-gold: #a16207;
-  --color-gold-deep: #854d0e;
-  --color-gold-wash: #fdf6e8;
+  /* Accent - energetic amber -> orange */
+  --color-gold: #f59e0b;
+  --color-amber: #fbbf24;
+  --color-orange: #f97316;
+  --color-ember: #ea580c;
+  --color-gold-wash: rgba(245, 158, 11, 0.12);
 
   /* Lines */
-  --color-line: #e7e5e4;
-  --color-line-strong: #d6d3d1;
+  --color-line: #262019;
+  --color-line-strong: #3a3128;
 
-  /* Semantic */
-  --color-danger: #b91c1c;
-  --color-danger-wash: #fef2f2;
-  --color-success: #15803d;
-  --color-success-wash: #f0fdf4;
+  /* Semantic (tuned for dark) */
+  --color-danger: #f87171;
+  --color-danger-wash: rgba(248, 113, 113, 0.12);
+  --color-success: #4ade80;
+  --color-success-wash: rgba(74, 222, 128, 0.12);
 
-  /* Type */
-  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  /* Type - distinctive display, editorial serif accent, neutral body */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Fraunces', ui-serif, Georgia, serif;
   --font-body: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
   /* Editorial display scale - clamped so it breathes on desktop without
      overflowing a 375px phone. */
-  --text-mega: clamp(2.75rem, 9vw, 7.5rem);
-  --text-display: clamp(2rem, 5.5vw, 4rem);
+  --text-mega: clamp(2.75rem, 9vw, 8rem);
+  --text-display: clamp(2rem, 5.5vw, 4.25rem);
   --text-title: clamp(1.625rem, 3.2vw, 2.5rem);
+
+  /* Signature warm gradient, reused across CTAs, glows, and accents. */
+  --gradient-warm: linear-gradient(
+    120deg,
+    #fbbf24 0%,
+    #f59e0b 38%,
+    #f97316 70%,
+    #ea580c 100%
+  );
 }
 
 @layer base {
@@ -63,25 +78,23 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     line-height: 1.02;
     text-wrap: balance;
   }
 
   /* Visible, on-brand focus ring everywhere. Never removed. */
   :focus-visible {
-    outline: 2px solid var(--color-gold);
+    outline: 2px solid var(--color-amber);
     outline-offset: 3px;
     border-radius: 2px;
   }
 
   ::selection {
-    background: var(--color-ink);
-    color: var(--color-canvas);
+    background: var(--color-gold);
+    color: #0b0a09;
   }
-}
 
-@layer base {
   /* Native cursor is only surrendered once the custom one is actually
      mounted and running, so touch and reduced-motion users are unaffected. */
   .has-custom-cursor,
@@ -94,6 +107,36 @@
   /* Data columns line up: counts, dates, ids. */
   .tabular {
     font-variant-numeric: tabular-nums;
+  }
+
+  /* The editorial serif accent, always italic with a little optical warmth. */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Warm gradient as text fill - for hero accent words and key figures. */
+  .text-gradient {
+    background: var(--gradient-warm);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Warm gradient as a surface - CTAs and highlight chips. */
+  .bg-gradient-warm {
+    background: var(--gradient-warm);
+  }
+
+  /* Thin gradient border via padding-box/border-box layering. */
+  .border-gradient {
+    border: 1px solid transparent;
+    background:
+      linear-gradient(var(--color-surface), var(--color-surface)) padding-box,
+      var(--gradient-warm) border-box;
   }
 
   /* Underline that wipes in from the left on hover/focus. Drawn with a
@@ -112,10 +155,10 @@
     background-size: 100% 1px;
   }
 
-  /* Persistent gold underline that thickens on hover - for inline body links
+  /* Persistent amber underline that thickens on hover - for inline body links
      that need to read as links before you point at them. */
   .link-solid {
-    background-image: linear-gradient(var(--color-gold), var(--color-gold));
+    background-image: var(--gradient-warm);
     background-repeat: no-repeat;
     background-position: left 100%;
     background-size: 100% 1px;
@@ -127,7 +170,7 @@
   .link-solid:hover,
   .link-solid:focus-visible {
     background-size: 100% 2px;
-    color: var(--color-gold);
+    color: var(--color-amber);
   }
 
   /* Uppercase micro-label used for section eyebrows and table headers. */
@@ -136,6 +179,18 @@
     font-weight: 500;
     letter-spacing: 0.18em;
     text-transform: uppercase;
+  }
+
+  /* Fine grain overlay - lifts flat dark areas so they read as a surface,
+     not a void. Applied to the page shell. */
+  .grain::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
   /* Hides content visually but keeps it for screen readers. */
@@ -149,6 +204,46 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border-width: 0;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Ambient motion. All of this is inside the no-preference guard below, so it
+   simply never runs for reduced-motion users.
+--------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Slow drift for the hero aurora blobs. */
+  @keyframes aurora-drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    33% {
+      transform: translate3d(4%, -3%, 0) scale(1.08);
+    }
+    66% {
+      transform: translate3d(-3%, 2%, 0) scale(0.96);
+    }
+  }
+  .animate-aurora {
+    animation: aurora-drift 18s ease-in-out infinite;
+  }
+
+  /* Marquee track: translated by half its width (content is duplicated). */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 32s linear infinite;
+  }
+  /* Pause the marquee on hover so labels are readable. */
+  .marquee-host:hover .animate-marquee {
+    animation-play-state: paused;
   }
 }
 

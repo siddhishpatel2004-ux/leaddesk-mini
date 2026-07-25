@@ -61,7 +61,7 @@ export default function CursorGlow() {
       className="pointer-events-none fixed left-0 top-0 z-0 h-[38rem] w-[38rem] opacity-0 will-change-transform"
       style={{
         background:
-          'radial-gradient(circle, rgba(161,98,7,0.13) 0%, rgba(161,98,7,0.07) 32%, rgba(180,120,20,0.03) 55%, transparent 72%)',
+          'radial-gradient(circle, rgba(251,191,36,0.12) 0%, rgba(245,158,11,0.07) 34%, rgba(234,88,12,0.03) 56%, transparent 72%)',
       }}
     />
   )

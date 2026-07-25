@@ -253,7 +253,7 @@ export default function LeadForm() {
                       <button
                         type="submit"
                         disabled={submitting}
-                        className="group order-1 inline-flex items-center justify-center gap-2 border border-ink bg-ink px-8 py-4 text-sm font-medium text-canvas transition-colors hover:border-gold hover:bg-gold disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-ink disabled:hover:bg-ink sm:order-2"
+                        className="group order-1 inline-flex items-center justify-center gap-2 bg-gradient-warm px-8 py-4 text-sm font-semibold text-[#1a1206] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 sm:order-2"
                       >
                         {submitting ? (
                           <>
